@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis notas de estudio</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5faf9;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .container {
+            max-width: 600px;  
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        form button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2ed418;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .note {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .note.important {
+            background-color: #fff3cd;
+            border-left: 6px solid #f13c0f;
+        }
+
+        .note h3 {
+            margin: 0 0 5px 0;
+        }
+
+        .actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .actions span {
+            cursor: pointer;
+            font-size: 20px;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Mis notas de estudio</h1>
+
+<div class="container">
+    <form id="noteForm">
+        <input type="text" id="title" placeholder="Nombre de la nota" required>
+        <textarea id="content" placeholder="Nota" rows="4" required></textarea>
+        <button type="submit">Añade una nota</button>
+    </form>
+
+    <div id="notesList"></div>
+</div>
+
+<script>
+    const form = document.getElementById("noteForm");
+    const notesList = document.getElementById("notesList");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const title = document.getElementById("title").value;
+        const content = document.getElementById("content").value;
+
+        const note = document.createElement("div");
+        note.classList.add("note");
+
+        note.innerHTML = `
+            <div class="actions">
+                <span class="star">☆</span>
+                <span class="delete">🗑</span>
+            </div>
+            <h3>${title}</h3>
+            <p>${content}</p>
+        `;
+
+        const star = note.querySelector(".star");
+        const deleteBtn = note.querySelector(".delete");
+
+        
+        star.addEventListener("click", function () {
+            note.classList.toggle("important");
+
+            if (note.classList.contains("important")) {
+                star.textContent = "★";
+                notesList.prepend(note);
+            } else {
+                star.textContent = "☆";
+            }
+        });
+
+        
+        deleteBtn.addEventListener("click", function () {
+            note.remove();
+        });
+
+        notesList.appendChild(note);
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
